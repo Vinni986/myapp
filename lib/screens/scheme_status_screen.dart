@@ -208,7 +208,7 @@ class _SchemeStatusScreenState extends State<SchemeStatusScreen>
           const SizedBox(height: 24),
           ElevatedButton(
             onPressed: () {
-               DefaultTabController.of(context)?.animateTo(0);
+               DefaultTabController.of(context).animateTo(0);
             },
             style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primaryBlue,

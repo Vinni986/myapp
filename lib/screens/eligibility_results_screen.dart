@@ -126,9 +126,9 @@ class EligibilityResultsScreen extends StatelessWidget {
                 },
               ),
               const SizedBox(height: 24),
-              ExpansionTile(
-                title: const Text("Not Eligible (2)"),
-                children: const [],
+              const ExpansionTile(
+                title: Text("Not Eligible (2)"),
+                children: [],
               ),
             ],
           ),

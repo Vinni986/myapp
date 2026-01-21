@@ -93,7 +93,7 @@ class _AddressInfoScreenState extends State<AddressInfoScreen> {
                   const SizedBox(height: 16),
                   DropdownButtonFormField<String>(
                     decoration: const InputDecoration(labelText: "State"),
-                    items: [], // Add all Indian states here
+                    items: const [], // Add all Indian states here
                     onChanged: (value) {},
                   ),
                   const SizedBox(height: 16),

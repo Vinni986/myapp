@@ -87,7 +87,7 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildHeader(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: 180,
       child: Stack(
         children: [
@@ -98,12 +98,12 @@ class ProfileScreen extends StatelessWidget {
               height: 150,
             ),
           ),
-          Align(
+          const Align(
             alignment: Alignment.bottomCenter,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const CircleAvatar(
+                CircleAvatar(
                   radius: 40,
                   backgroundColor: Colors.white,
                   child: CircleAvatar(
@@ -111,9 +111,9 @@ class ProfileScreen extends StatelessWidget {
                       // Placeholder for user image
                       child: Icon(Icons.person, size: 50, color: AppColors.textSecondary)),
                 ),
-                const SizedBox(height: 8),
-                const Text("Rajesh Kumar", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                const Text("+91 9876543210", style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
+                SizedBox(height: 8),
+                Text("Rajesh Kumar", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                Text("+91 9876543210", style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
               ],
             ),
           ),

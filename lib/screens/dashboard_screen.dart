@@ -73,13 +73,17 @@ class DashboardScreen extends StatelessWidget {
                     icon: Icons.local_offer,
                     label: "My Schemes",
                     color: Colors.purple,
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.pushNamed(context, '/scheme_status');
+                    },
                   ),
                   _buildQuickActionCard(
                     icon: Icons.account_balance_wallet,
                     label: "Financial Support",
                     color: Colors.orange,
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.pushNamed(context, '/financial_services');
+                    },
                   ),
                 ],
               ),
@@ -110,8 +114,19 @@ class DashboardScreen extends StatelessWidget {
         selectedItemColor: AppColors.primaryBlue,
         unselectedItemColor: AppColors.textSecondary,
         onTap: (index) {
-           if (index == 1) {
-            Navigator.pushNamed(context, '/doc_wallet');
+          switch (index) {
+            case 0:
+              // Already on dashboard
+              break;
+            case 1:
+              Navigator.pushNamed(context, '/doc_wallet');
+              break;
+            case 2:
+              Navigator.pushNamed(context, '/scheme_status');
+              break;
+            case 3:
+              Navigator.pushNamed(context, '/profile');
+              break;
           }
         },
       ),

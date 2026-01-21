@@ -73,7 +73,7 @@ class _ConsentDashboardScreenState extends State<ConsentDashboardScreen> {
             const SizedBox(height: 16),
             ..._consentItems
                 .map((consent) => _buildConsentToggleCard(consent))
-                .toList(),
+                ,
             const Divider(height: 32),
             _buildDataActions(),
             const SizedBox(height: 24),
@@ -148,7 +148,7 @@ class _ConsentDashboardScreenState extends State<ConsentDashboardScreen> {
                 Switch(
                   value: consent.isGranted,
                   onChanged: (value) => _toggleConsent(consent.id, value),
-                  activeColor: AppColors.successGreen,
+                  activeThumbColor: AppColors.successGreen,
                 ),
               ],
             )
