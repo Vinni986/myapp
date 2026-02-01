@@ -1,22 +1,38 @@
 
 import 'package:flutter/material.dart';
+import 'package:myapp/providers/profile_provider.dart';
+import 'package:myapp/services/translation_service.dart';
 import 'package:myapp/utils/colors.dart';
+import 'package:provider/provider.dart';
 
 class AddressInfoScreen extends StatefulWidget {
   const AddressInfoScreen({super.key});
 
   @override
-  _AddressInfoScreenState createState() => _AddressInfoScreenState();
+  State<AddressInfoScreen> createState() => _AddressInfoScreenState();
 }
 
 class _AddressInfoScreenState extends State<AddressInfoScreen> {
-  bool _useWorkplaceAddress = false;
+  String? _selectedState;
+  final Map<String, String> _states = {
+    'KA': 'Karnataka',
+    'MH': 'Maharashtra',
+    'DL': 'Delhi',
+    'TN': 'Tamil Nadu',
+    'UP': 'Uttar Pradesh',
+    'RJ': 'Rajasthan',
+    'GJ': 'Gujarat',
+    'WB': 'West Bengal',
+  };
 
   @override
   Widget build(BuildContext context) {
+    final profileProvider = Provider.of<ProfileProvider>(context, listen: false);
+    final tr = Provider.of<TranslationService>(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Address Information"),
+        title: Text(tr.translate('addressInfoTitle')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -38,7 +54,7 @@ class _AddressInfoScreenState extends State<AddressInfoScreen> {
           const LinearProgressIndicator(
             value: 1.0,
             backgroundColor: AppColors.border,
-            valueColor: AlwaysStoppedAnimation<Color>(AppColors.successGreen),
+            valueColor: AlwaysStoppedAnimation<Color>(AppColors.primaryBlue),
           ),
           Expanded(
             child: SingleChildScrollView(
@@ -46,78 +62,28 @@ class _AddressInfoScreenState extends State<AddressInfoScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    "Current Address",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: () {},
-                          icon: const Icon(Icons.location_pin),
-                          label: const Text("Capture via GPS"),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: AppColors.primaryBlue,
-                            side: const BorderSide(color: AppColors.primaryBlue),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: () {},
-                          icon: const Icon(Icons.edit),
-                          label: const Text("Enter Manually"),
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: AppColors.textSecondary,
-                            side: const BorderSide(color: AppColors.border),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  TextFormField(
-                    decoration: const InputDecoration(labelText: "Address Line 1"),
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    decoration: const InputDecoration(labelText: "Address Line 2"),
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    decoration: const InputDecoration(labelText: "City"),
-                  ),
-                  const SizedBox(height: 16),
                   DropdownButtonFormField<String>(
-                    decoration: const InputDecoration(labelText: "State"),
-                    items: const [], // Add all Indian states here
-                    onChanged: (value) {},
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    decoration: const InputDecoration(labelText: "Pincode"),
-                    keyboardType: TextInputType.number,
-                    maxLength: 6,
-                  ),
-                  const SizedBox(height: 16),
-                  CheckboxListTile(
-                    title: const Text("Use Workplace Reference Address"),
-                    value: _useWorkplaceAddress,
+                    decoration: InputDecoration(labelText: tr.translate('state')),
+                    initialValue: _selectedState,
+                    items: _states.entries.map((entry) {
+                      return DropdownMenuItem<String>(
+                        value: entry.key,
+                        child: Text(entry.value),
+                      );
+                    }).toList(),
                     onChanged: (value) {
                       setState(() {
-                        _useWorkplaceAddress = value!;
+                        _selectedState = value;
                       });
+                      if (value != null) {
+                        profileProvider.updateState(value);
+                      }
                     },
-                    controlAffinity: ListTileControlAffinity.leading,
                   ),
                   const SizedBox(height: 16),
-                  OutlinedButton.icon(
-                    onPressed: () {},
-                    icon: const Icon(Icons.upload_file),
-                    label: const Text("Upload Address Proof (Optional)"),
+                  TextFormField(
+                    decoration: InputDecoration(labelText: tr.translate('city')),
+                    onChanged: (value) => profileProvider.updateCity(value),
                   ),
                 ],
               ),
@@ -129,23 +95,15 @@ class _AddressInfoScreenState extends State<AddressInfoScreen> {
         padding: const EdgeInsets.all(16.0),
         child: ElevatedButton(
           onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text("Profile Complete!"),
-                backgroundColor: AppColors.successGreen,
-              ),
-            );
-            Navigator.pushNamedAndRemoveUntil(
-                context, '/dashboard', (route) => false);
+            Navigator.pushNamed(context, '/eligibility_check');
           },
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.successGreen,
+            backgroundColor: AppColors.primaryBlue,
             foregroundColor: Colors.white,
             minimumSize: const Size(double.infinity, 50),
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
-          child: const Text("Save & Continue"),
+          child: Text(tr.translate('checkEligibilityButton')),
         ),
       ),
     );

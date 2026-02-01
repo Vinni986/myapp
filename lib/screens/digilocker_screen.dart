@@ -1,7 +1,9 @@
 
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:myapp/services/translation_service.dart';
 import 'package:myapp/utils/colors.dart';
+import 'package:provider/provider.dart';
 
 class DigiLockerScreen extends StatefulWidget {
   const DigiLockerScreen({super.key});
@@ -14,6 +16,7 @@ class _DigiLockerScreenState extends State<DigiLockerScreen> {
   bool _isLoading = false;
 
   void _onProceed() {
+    final tr = Provider.of<TranslationService>(context, listen: false);
     setState(() {
       _isLoading = true;
     });
@@ -21,8 +24,8 @@ class _DigiLockerScreenState extends State<DigiLockerScreen> {
       Navigator.popUntil(context, ModalRoute.withName('/doc_wallet'));
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Successfully connected to DigiLocker!"),
+        SnackBar(
+          content: Text(tr.translate('digilockerSuccess')),
           backgroundColor: AppColors.successGreen,
         ),
       );
@@ -31,9 +34,11 @@ class _DigiLockerScreenState extends State<DigiLockerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final tr = Provider.of<TranslationService>(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Connect DigiLocker"),
+        title: Text(tr.translate('connect_digilocker')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -47,43 +52,43 @@ class _DigiLockerScreenState extends State<DigiLockerScreen> {
           children: [
             const Icon(Icons.shield, size: 80, color: AppColors.primaryBlue),
             const SizedBox(height: 20),
-            const Text(
-              "Login to DigiLocker",
+            Text(
+              tr.translate('login_digilocker'),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
-            const Text(
-              "Securely fetch your government documents",
+            Text(
+              tr.translate('fetch_verified'),
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.textSecondary),
+              style: const TextStyle(color: AppColors.textSecondary),
             ),
             const SizedBox(height: 40),
             ElevatedButton(
               onPressed: () {},
               style: ElevatedButton.styleFrom(backgroundColor: AppColors.primaryBlue, foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 16)),
-              child: const Text("Login with Aadhaar"),
+              child: Text(tr.translate('login_aadhaar')),
             ),
             const SizedBox(height: 16),
             OutlinedButton(
               onPressed: () {},
               style: OutlinedButton.styleFrom(foregroundColor: AppColors.primaryBlue, side: const BorderSide(color: AppColors.primaryBlue), padding: const EdgeInsets.symmetric(vertical: 16)),
-              child: const Text("Login with Username"),
+              child: Text(tr.translate('login_username')),
             ),
             const Spacer(),
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.shield, color: AppColors.successGreen, size: 16),
-                SizedBox(width: 8),
-                Text("Secure & Government Verified", style: TextStyle(fontWeight: FontWeight.bold)),
+                const Icon(Icons.shield, color: AppColors.successGreen, size: 16),
+                const SizedBox(width: 8),
+                Text(tr.translate('secure_verified'), style: const TextStyle(fontWeight: FontWeight.bold)),
               ],
             ),
             const SizedBox(height: 4),
-            const Text(
-              "Your data is encrypted",
+            Text(
+              tr.translate('data_encrypted'),
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+              style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
             ),
             const SizedBox(height: 20),
             ElevatedButton(
@@ -91,7 +96,7 @@ class _DigiLockerScreenState extends State<DigiLockerScreen> {
               style: ElevatedButton.styleFrom(backgroundColor: AppColors.primaryBlue, foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 16)),
               child: _isLoading
                   ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 3,))
-                  : const Text("Proceed"),
+                  : Text(tr.translate('continueButton')),
             ),
           ],
         ),

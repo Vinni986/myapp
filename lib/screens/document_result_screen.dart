@@ -1,15 +1,19 @@
 
 import 'package:flutter/material.dart';
+import 'package:myapp/services/translation_service.dart';
 import 'package:myapp/utils/colors.dart';
+import 'package:provider/provider.dart';
 
 class DocumentResultScreen extends StatelessWidget {
   const DocumentResultScreen({super.key});
 
   void _confirmDetails(BuildContext context) {
+    final tr = Provider.of<TranslationService>(context, listen: false);
+    if (!context.mounted) return;
     Navigator.popUntil(context, ModalRoute.withName('/doc_wallet'));
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text("Document Added Successfully!"),
+      SnackBar(
+        content: Text(tr.translate('documents.added_successfully')),
         backgroundColor: AppColors.successGreen,
       ),
     );
@@ -17,9 +21,10 @@ class DocumentResultScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tr = Provider.of<TranslationService>(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Verify Details"),
+        title: Text(tr.translate('verify_details')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -30,11 +35,11 @@ class DocumentResultScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _buildSuccessBanner(),
+            _buildSuccessBanner(tr),
             const SizedBox(height: 24),
-            _buildExtractedInfoCard(),
+            _buildExtractedInfoCard(tr),
             const SizedBox(height: 24),
-            _buildDocumentPreview(),
+            _buildDocumentPreview(tr),
             const Spacer(),
             ElevatedButton(
               onPressed: () => _confirmDetails(context),
@@ -44,7 +49,7 @@ class DocumentResultScreen extends StatelessWidget {
                 minimumSize: const Size(double.infinity, 50),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
-              child: const Text("Confirm Details", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              child: Text(tr.translate('confirm_details'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             ),
           ],
         ),
@@ -52,20 +57,20 @@ class DocumentResultScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSuccessBanner() {
+  Widget _buildSuccessBanner(TranslationService tr) {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.successGreen.withOpacity(0.1),
+        color: AppColors.successGreen.withAlpha((255 * 0.1).round()),
         borderRadius: BorderRadius.circular(8),
       ),
-      child: const Row(
+      child: Row(
         children: [
-          Icon(Icons.check_circle, color: AppColors.successGreen, size: 30),
-          SizedBox(width: 12),
+          const Icon(Icons.check_circle, color: AppColors.successGreen, size: 30),
+          const SizedBox(width: 12),
           Text(
-            "Document Scanned Successfully",
-            style: TextStyle(
+            tr.translate('scanned_successfully'),
+            style: const TextStyle(
               color: AppColors.successGreen,
               fontWeight: FontWeight.bold,
               fontSize: 16,
@@ -76,7 +81,7 @@ class DocumentResultScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildExtractedInfoCard() {
+  Widget _buildExtractedInfoCard(TranslationService tr) {
     return Card(
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -85,12 +90,12 @@ class DocumentResultScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text("Extracted Information", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text(tr.translate('extracted_information'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
-            _buildInfoRow("Name", "Rajesh Kumar"),
-            _buildInfoRow("Document Number", "XXXX XXXX 1234"),
-            _buildInfoRow("Date of Birth", "02/05/1993"),
-            _buildInfoRow("Address", "123, Main Street, City..."),
+            _buildInfoRow(tr.translate('name'), "Rajesh Kumar"),
+            _buildInfoRow(tr.translate('document_number'), "XXXX XXXX 1234"),
+            _buildInfoRow(tr.translate('dob'), "02/05/1993"),
+            _buildInfoRow(tr.translate('address'), "123, Main Street, City..."),
           ],
         ),
       ),
@@ -116,7 +121,7 @@ class DocumentResultScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildDocumentPreview() {
+  Widget _buildDocumentPreview(TranslationService tr) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -127,11 +132,11 @@ class DocumentResultScreen extends StatelessWidget {
             color: Colors.grey[200],
             borderRadius: BorderRadius.circular(8),
           ),
-          child: const Center(child: Text("Document Preview")), 
+          child: Center(child: Text(tr.translate('document_preview'))), 
         ),
         TextButton(
           onPressed: () {},
-          child: const Text("View Full Image", style: TextStyle(color: AppColors.primaryBlue)),
+          child: Text(tr.translate('view_full_image'), style: const TextStyle(color: AppColors.primaryBlue)),
         ),
       ],
     );

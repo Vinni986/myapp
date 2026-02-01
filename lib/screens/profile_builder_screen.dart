@@ -1,26 +1,39 @@
 
 import 'package:flutter/material.dart';
+import 'package:myapp/providers/profile_provider.dart';
+import 'package:myapp/services/translation_service.dart';
 import 'package:myapp/utils/colors.dart';
+import 'package:provider/provider.dart';
 
-class ProfileBuilderScreen extends StatelessWidget {
+class ProfileBuilderScreen extends StatefulWidget {
   const ProfileBuilderScreen({super.key});
 
   @override
+  State<ProfileBuilderScreen> createState() => _ProfileBuilderScreenState();
+}
+
+class _ProfileBuilderScreenState extends State<ProfileBuilderScreen> {
+  String? _selectedGender;
+
+  @override
   Widget build(BuildContext context) {
+    final profileProvider = Provider.of<ProfileProvider>(context, listen: false);
+    final tr = Provider.of<TranslationService>(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Complete Profile"),
+        title: Text(tr.translate('completeProfileTitle')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
-        actions: const [
+        actions: [
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.0),
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: Center(
               child: Text(
-                "Step 1/3",
-                style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
+                tr.translate('profileStep1of3'), // Internationalized key
+                style: const TextStyle(color: AppColors.textSecondary, fontSize: 16),
               ),
             ),
           ),
@@ -39,56 +52,39 @@ class ProfileBuilderScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    "Personal Information",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  Text(
+                    tr.translate('personalInformationTitle'),
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 24),
                   TextFormField(
-                    decoration: const InputDecoration(labelText: "Full Name"),
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    decoration: const InputDecoration(labelText: "Age"),
+                    decoration: InputDecoration(labelText: tr.translate('profileAge')), // Corrected key
                     keyboardType: TextInputType.number,
+                    onChanged: (value) => profileProvider.updateAge(int.tryParse(value) ?? 0),
                   ),
                   const SizedBox(height: 16),
-                  DropdownButtonFormField<String>(
-                    decoration: const InputDecoration(labelText: "Gender"),
-                    items: ['Male', 'Female', 'Other']
-                        .map((label) => DropdownMenuItem(
-                              value: label,
-                              child: Text(label),
-                            ))
-                        .toList(),
-                    onChanged: (value) {},
+                  Text(tr.translate('profileGender'), style: const TextStyle(fontSize: 16)), // Corrected key
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8.0,
+                    children: [tr.translate('male'), tr.translate('female'), tr.translate('other')].map((gender) {
+                      return ChoiceChip(
+                        label: Text(gender),
+                        selected: _selectedGender == gender,
+                        onSelected: (selected) {
+                          setState(() {
+                            _selectedGender = gender;
+                          });
+                          profileProvider.updateGender(gender);
+                        },
+                      );
+                    }).toList(),
                   ),
                   const SizedBox(height: 16),
                   TextFormField(
-                    decoration: const InputDecoration(labelText: "Household Members"),
+                    decoration: InputDecoration(labelText: tr.translate('profileIncome'), prefixText: '₹'), // Corrected key
                     keyboardType: TextInputType.number,
-                  ),
-                  const SizedBox(height: 16),
-                  TextFormField(
-                    initialValue: "Delivery Work",
-                    decoration: const InputDecoration(labelText: "Income Source"),
-                    enabled: false,
-                  ),
-                  const SizedBox(height: 16),
-                  DropdownButtonFormField<String>(
-                    decoration: const InputDecoration(labelText: "Monthly Earnings"),
-                    items: [
-                      'Below ₹10K',
-                      '₹10K-20K',
-                      '₹20K-30K',
-                      'Above ₹30K'
-                    ]
-                        .map((label) => DropdownMenuItem(
-                              value: label,
-                              child: Text(label),
-                            ))
-                        .toList(),
-                    onChanged: (value) {},
+                    onChanged: (value) => profileProvider.updateIncome(int.tryParse(value) ?? 0),
                   ),
                 ],
               ),
@@ -108,7 +104,7 @@ class ProfileBuilderScreen extends StatelessWidget {
             minimumSize: const Size(double.infinity, 50),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
-          child: const Text("Next: Employment Details"),
+          child: Text(tr.translate('nextEmploymentDetails')),
         ),
       ),
     );

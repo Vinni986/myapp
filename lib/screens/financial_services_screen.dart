@@ -1,15 +1,18 @@
 
 import 'package:flutter/material.dart';
+import 'package:myapp/services/translation_service.dart';
 import 'package:myapp/utils/colors.dart';
+import 'package:provider/provider.dart';
 
 class FinancialServicesScreen extends StatelessWidget {
   const FinancialServicesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final tr = Provider.of<TranslationService>(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Financial Support"),
+        title: Text(tr.translate('financialSupportTitle')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -22,17 +25,17 @@ class FinancialServicesScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppColors.primaryBlue.withOpacity(0.1),
+                color: AppColors.primaryBlue.withAlpha(25),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Row(
+              child: Row(
                 children: [
-                  Icon(Icons.lightbulb_outline, color: AppColors.primaryBlue),
-                  SizedBox(width: 8),
+                  const Icon(Icons.lightbulb_outline, color: AppColors.primaryBlue),
+                  const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      "💡 Pre-approved options based on your profile",
-                      style: TextStyle(color: AppColors.primaryBlue, fontWeight: FontWeight.bold),
+                      tr.translate('preApprovedOptions'),
+                      style: const TextStyle(color: AppColors.primaryBlue, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ],
@@ -43,20 +46,20 @@ class FinancialServicesScreen extends StatelessWidget {
               context,
               icon: Icons.currency_rupee,
               iconColor: Colors.orange,
-              title: "Emergency Loan",
-              subtitle1: "₹3,000 - ₹10,000",
-              subtitle2: "Quick disbursement in 24 hours",
-              buttonLabel: "Apply",
+              title: tr.translate('emergencyLoanTitle'),
+              subtitle1: tr.translate('emergencyLoanSubtitle1'),
+              subtitle2: tr.translate('emergencyLoanSubtitle2'),
+              buttonLabel: tr.translate('applyButton'),
               onButtonPressed: () {},
             ),
             _buildServiceCard(
               context,
               icon: Icons.shield,
               iconColor: Colors.blue,
-              title: "Accident Insurance",
-              subtitle1: "Coverage up to ₹2 Lakh",
-              subtitle2: "Premium starting ₹20/month",
-              buttonLabel: "View Plans",
+              title: tr.translate('accidentInsuranceTitle'),
+              subtitle1: tr.translate('accidentInsuranceSubtitle1'),
+              subtitle2: tr.translate('accidentInsuranceSubtitle2'),
+              buttonLabel: tr.translate('viewPlansButton'),
               isOutlinedButton: true,
               onButtonPressed: () {},
             ),
@@ -64,10 +67,10 @@ class FinancialServicesScreen extends StatelessWidget {
               context,
               icon: Icons.favorite,
               iconColor: Colors.red,
-              title: "Health Insurance",
-              subtitle1: "Family coverage available",
-              subtitle2: "Starting ₹500/month",
-              buttonLabel: "View Plans",
+              title: tr.translate('healthInsuranceTitle'),
+              subtitle1: tr.translate('healthInsuranceSubtitle1'),
+              subtitle2: tr.translate('healthInsuranceSubtitle2'),
+              buttonLabel: tr.translate('viewPlansButton'),
               isOutlinedButton: true,
               onButtonPressed: () {},
             ),
@@ -75,23 +78,23 @@ class FinancialServicesScreen extends StatelessWidget {
               context,
               icon: Icons.account_balance,
               iconColor: Colors.green,
-              title: "NPS Lite - Pension",
-              subtitle1: "Secure your retirement",
-              subtitle2: "Government co-contribution",
-              buttonLabel: "Enroll",
+              title: tr.translate('pensionTitle'),
+              subtitle1: tr.translate('pensionSubtitle1'),
+              subtitle2: tr.translate('pensionSubtitle2'),
+              buttonLabel: tr.translate('enrollButton'),
               onButtonPressed: () {},
             ),
             const SizedBox(height: 32),
-            const Text("Powered by", style: TextStyle(color: AppColors.textSecondary)),
+            Text(tr.translate('poweredBy'), style: const TextStyle(color: AppColors.textSecondary)),
             const SizedBox(height: 8),
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text("Partner A"),
-                SizedBox(width: 16),
-                Text("Partner B"),
-                SizedBox(width: 16),
-                Text("Partner C"),
+                Text(tr.translate('partnerA')),
+                const SizedBox(width: 16),
+                Text(tr.translate('partnerB')),
+                const SizedBox(width: 16),
+                Text(tr.translate('partnerC')),
               ],
             )
           ],
@@ -110,7 +113,7 @@ class FinancialServicesScreen extends StatelessWidget {
         child: Row(
           children: [
             CircleAvatar(
-              backgroundColor: iconColor.withOpacity(0.1),
+              backgroundColor: iconColor.withAlpha(25),
               radius: 24,
               child: Icon(icon, color: iconColor),
             ),

@@ -1,211 +1,143 @@
 
 import 'package:flutter/material.dart';
+import 'package:myapp/services/translation_service.dart';
 import 'package:myapp/utils/colors.dart';
+import 'package:provider/provider.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final tr = Provider.of<TranslationService>(context);
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: Column(
-        children: [
-          _buildHeader(context),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(vertical: 24.0),
-              child: Column(
-                children: [
-                  _buildSectionCard(
-                    context,
-                    title: "Profile",
-                    items: [
-                      _buildProfileRow(context, "Personal Details", '/profile_builder'),
-                      _buildProfileRow(context, "Work Details", '/employment_details'),
-                      _buildProfileRow(context, "Address", '/address_info'),
-                    ],
-                  ),
-                  _buildSectionCard(
-                    context,
-                    title: "Documents",
-                    items: [
-                      _buildProfileRow(context, "My Documents", '/doc_wallet'),
-                      _buildProfileRow(context, "DigiLocker", '/digilocker'),
-                    ],
-                  ),
-                  _buildSectionCard(
-                    context,
-                    title: "Privacy",
-                    items: [
-                      _buildProfileRow(context, "Consent Settings", '/consent_dashboard'),
-                      _buildProfileRow(context, "Language", '/language'),
-                    ],
-                  ),
-                  _buildSectionCard(
-                    context,
-                    title: "Account",
-                    items: [
-                      _buildActionRow(context, "Help & Support", () {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text("Coming soon!")));
-                      }),
-                      _buildActionRow(context, "About App", () => _showAboutDialog(context)),
-                      _buildActionRow(context, "Logout", () => _showLogoutDialog(context), isDestructive: true),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-                  const Text("Version 1.0.0",
-                      style: TextStyle(color: AppColors.textSecondary)),
-                ],
-              ),
-            ),
-          ),
-        ],
+      appBar: AppBar(
+        title: Text(tr.translate('navProfile')),
+        backgroundColor: AppColors.background,
+        elevation: 0,
+        titleTextStyle: const TextStyle(
+          color: AppColors.textPrimary,
+          fontSize: 24,
+          fontWeight: FontWeight.bold,
+        ),
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.description), label: 'Docs'),
-          BottomNavigationBarItem(icon: Icon(Icons.policy), label: 'Schemes'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-        ],
-        currentIndex: 3,
-        selectedItemColor: AppColors.primaryBlue,
-        unselectedItemColor: AppColors.textSecondary,
-        onTap: (index) {
-          if (index == 0) {
-            Navigator.pushNamedAndRemoveUntil(context, '/dashboard', (route) => false);
-          } else if (index == 1) {
-            Navigator.pushNamed(context, '/doc_wallet');
-          } else if (index == 2) {
-            Navigator.pushNamed(context, '/scheme_status');
-          }
-        },
-      ),
-    );
-  }
-
-  Widget _buildHeader(BuildContext context) {
-    return SizedBox(
-      height: 180,
-      child: Stack(
-        children: [
-          ClipPath(
-            clipper: CurvedHeaderClipper(),
-            child: Container(
-              color: AppColors.primaryBlue,
-              height: 150,
-            ),
-          ),
-          const Align(
-            alignment: Alignment.bottomCenter,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                CircleAvatar(
-                  radius: 40,
-                  backgroundColor: Colors.white,
-                  child: CircleAvatar(
-                      radius: 38, 
-                      // Placeholder for user image
-                      child: Icon(Icons.person, size: 50, color: AppColors.textSecondary)),
-                ),
-                SizedBox(height: 8),
-                Text("Rajesh Kumar", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                Text("+91 9876543210", style: TextStyle(fontSize: 14, color: AppColors.textSecondary)),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildSectionCard(BuildContext context, {required String title, required List<Widget> items}) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-      child: Card(
-        elevation: 1,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textSecondary)),
-              const SizedBox(height: 8),
-              ...items,
-            ],
-          ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            _buildProfileHeader(),
+            const SizedBox(height: 30),
+            _buildProfileMenuList(context, tr),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildProfileRow(BuildContext context, String title, String routeName) {
-    return ListTile(
-      title: Text(title),
-      trailing: const Icon(Icons.chevron_right, color: AppColors.textSecondary),
-      onTap: () => Navigator.pushNamed(context, routeName),
-      contentPadding: EdgeInsets.zero,
-    );
-  }
-
-  Widget _buildActionRow(BuildContext context, String title, VoidCallback onTap, {bool isDestructive = false}) {
-     return ListTile(
-      title: Text(title, style: TextStyle(color: isDestructive ? Colors.red : AppColors.textPrimary)),
-      trailing: Icon(isDestructive ? Icons.logout : Icons.chevron_right, color: isDestructive ? Colors.red : AppColors.textSecondary),
-      onTap: onTap,
-      contentPadding: EdgeInsets.zero,
-    );
-  }
-
-
-  void _showAboutDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text("About Kamai Kavach"),
-        content: const Text("Version 1.0.0\n\nYour all-in-one platform for government schemes and financial support."),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text("Close")),
-        ],
-      ),
-    );
-  }
-
-  void _showLogoutDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text("Logout"),
-        content: const Text("Are you sure you want to logout?"),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text("Cancel")),
-          TextButton(
-            onPressed: () {
-              Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
-            },
-            child: const Text("Logout", style: TextStyle(color: Colors.red)),
+  Widget _buildProfileHeader() {
+    return const Column(
+      children: [
+        CircleAvatar(
+          radius: 50,
+          backgroundImage: NetworkImage('https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'), 
+        ),
+        SizedBox(height: 16),
+        Text(
+          "Rajesh Kumar",
+          style: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+            color: AppColors.textPrimary,
           ),
-        ],
-      ),
+        ),
+        SizedBox(height: 4),
+        Text(
+          "rajesh.kumar@example.com",
+          style: TextStyle(
+            fontSize: 16,
+            color: AppColors.textSecondary,
+          ),
+        ),
+        SizedBox(height: 4),
+        Text(
+          "+91 98765 43210",
+          style: TextStyle(
+            fontSize: 16,
+            color: AppColors.textSecondary,
+          ),
+        ),
+      ],
     );
   }
-}
 
-class CurvedHeaderClipper extends CustomClipper<Path> {
-  @override
-  Path getClip(Size size) {
-    final path = Path();
-    path.lineTo(0, size.height - 30);
-    path.quadraticBezierTo(size.width / 2, size.height + 30, size.width, size.height - 30);
-    path.lineTo(size.width, 0);
-    path.close();
-    return path;
+  Widget _buildProfileMenuList(BuildContext context, TranslationService tr) {
+    return Column(
+      children: [
+        _buildProfileMenuItem(
+          context,
+          icon: Icons.person_outline,
+          title: tr.translate('personalInformationTitle'),
+          onTap: () {
+            Navigator.pushNamed(context, '/personal_info');
+          },
+        ),
+        _buildProfileMenuItem(
+          context,
+          icon: Icons.folder_shared_outlined,
+          title: tr.translate('myDocumentsTitle'),
+          onTap: () {
+            Navigator.pushNamed(context, '/doc_wallet');
+          },
+        ),
+        _buildProfileMenuItem(
+          context,
+          icon: Icons.settings_outlined,
+          title: tr.translate('settingsTitle'),
+          onTap: () {
+            // Navigate to settings screen
+          },
+        ),
+        _buildProfileMenuItem(
+          context,
+          icon: Icons.help_outline,
+          title: tr.translate('helpAndSupportTitle'),
+          onTap: () {
+            // Navigate to help screen
+          },
+        ),
+        const Divider(height: 40, thickness: 1, color: AppColors.border),
+        _buildProfileMenuItem(
+          context,
+          icon: Icons.logout,
+          title: tr.translate('logoutButton'),
+          textColor: Colors.red,
+          onTap: () {
+            // Handle logout
+          },
+        ),
+      ],
+    );
   }
 
-  @override
-  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
+  Widget _buildProfileMenuItem(BuildContext context, {
+    required IconData icon,
+    required String title,
+    required VoidCallback onTap,
+    Color? textColor,
+  }) {
+    return ListTile(
+      leading: Icon(icon, color: textColor ?? AppColors.textPrimary),
+      title: Text(
+        title,
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.w500,
+          color: textColor ?? AppColors.textPrimary,
+        ),
+      ),
+      trailing: const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+      onTap: onTap,
+    );
+  }
 }

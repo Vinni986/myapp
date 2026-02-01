@@ -1,7 +1,9 @@
 
 import 'package:flutter/material.dart';
+import 'package:myapp/services/translation_service.dart';
 import 'package:myapp/utils/colors.dart';
 import 'package:pinput/pinput.dart';
+import 'package:provider/provider.dart';
 
 class ESignScreen extends StatefulWidget {
   const ESignScreen({super.key});
@@ -16,9 +18,11 @@ class _ESignScreenState extends State<ESignScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final tr = Provider.of<TranslationService>(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text("eSign Authorization"),
+        title: Text(tr.translate('eSign.title')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -32,24 +36,24 @@ class _ESignScreenState extends State<ESignScreen> {
             const SizedBox(height: 20),
             const Icon(Icons.shield, color: AppColors.primaryBlue, size: 60),
             const SizedBox(height: 16),
-            const Text(
-              "Verify Your Identity",
+            Text(
+              tr.translate('eSign.verifyIdentity'),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
-            const Text(
-              "An OTP will be sent to your Aadhaar-linked mobile number",
+            Text(
+              tr.translate('eSign.otpInfo'),
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppColors.textSecondary),
+              style: const TextStyle(color: AppColors.textSecondary),
             ),
             const SizedBox(height: 32),
             TextFormField(
               initialValue: "XXXX XXXX 1234",
               enabled: false,
-              decoration: const InputDecoration(
-                labelText: "Aadhaar Number",
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: tr.translate('eSign.aadhaarNumber'),
+                border: const OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 24),
@@ -67,13 +71,13 @@ class _ESignScreenState extends State<ESignScreen> {
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12)),
                 ),
-                child: const Text("Send OTP"),
+                child: Text(tr.translate('eSign.sendOtp')),
               ),
             if (_otpSent) ...[
-              const Center(
+              Center(
                 child: Text(
-                  "OTP sent to XXXXXX1234",
-                  style: TextStyle(color: AppColors.textSecondary),
+                  tr.translate('eSign.otpSentTo'),
+                  style: const TextStyle(color: AppColors.textSecondary),
                 ),
               ),
               const SizedBox(height: 16),
@@ -94,29 +98,31 @@ class _ESignScreenState extends State<ESignScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              const Center(
+              Center(
                 child: Text(
-                  "For demo use: 123456",
-                  style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                  tr.translate('eSign.demoOtp'),
+                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
                 ),
               ),
               const SizedBox(height: 16),
               Center(
                 child: TextButton(
                   onPressed: () {},
-                  child: const Text("Resend OTP"),
+                  child: Text(tr.translate('eSign.resendOtp')),
                 ),
               ),
               const SizedBox(height: 24),
               ElevatedButton(
                 onPressed: () {
                   if (_otpController.text == "123456") {
+                    if (!context.mounted) return;
                     Navigator.pushNamedAndRemoveUntil(
                         context, '/enrollment_success', (route) => false);
                   } else {
+                    if (!context.mounted) return;
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text("Invalid OTP. Please try again."),
+                      SnackBar(
+                        content: Text(tr.translate('eSign.invalidOtp')),
                         backgroundColor: Colors.red,
                       ),
                     );
@@ -129,18 +135,18 @@ class _ESignScreenState extends State<ESignScreen> {
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12)),
                 ),
-                child: const Text("Verify & Sign"),
+                child: Text(tr.translate('eSign.verifyAndSign')),
               ),
             ],
             const SizedBox(height: 40),
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.lock, size: 16, color: AppColors.textSecondary),
-                SizedBox(width: 8),
+                const Icon(Icons.lock, size: 16, color: AppColors.textSecondary),
+                const SizedBox(width: 8),
                 Text(
-                  "Secured by UIDAI eSign",
-                  style: TextStyle(color: AppColors.textSecondary),
+                  tr.translate('eSign.securedBy'),
+                  style: const TextStyle(color: AppColors.textSecondary),
                 ),
               ],
             )

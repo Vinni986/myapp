@@ -1,178 +1,62 @@
 
 import 'package:flutter/material.dart';
-import 'package:myapp/models/document.dart';
+import 'package:myapp/services/translation_service.dart';
 import 'package:myapp/utils/colors.dart';
+import 'package:provider/provider.dart';
 
 class DocWalletScreen extends StatelessWidget {
   const DocWalletScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // Mock data for documents
-    final List<Document> documents = [
-      Document(id: '1', type: 'Aadhaar Card', status: 'verified'),
-      Document(id: '2', type: 'PAN Card', status: 'pending'),
-      Document(id: '3', type: 'Address Proof', status: 'pending'),
-      Document(id: '4', type: 'Driving License', status: 'verified'),
-      Document(id: '5', type: 'Bank Passbook', status: 'not_uploaded'),
-    ];
+    final tr = Provider.of<TranslationService>(context);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("DocWallet"),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
-        ),
+        title: Text(tr.translate('docWalletTitle')),
+        backgroundColor: AppColors.primaryBlue,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            _buildSummaryCard(),
-            const SizedBox(height: 20),
-            _buildAddDocumentButton(context),
-            const SizedBox(height: 20),
-            Expanded(
-              child: ListView.builder(
-                itemCount: documents.length,
-                itemBuilder: (context, index) {
-                  return _buildDocumentCard(context, documents[index]);
-                },
-              ),
-            ),
-          ],
-        ),
+      body: Center(
+        child: Text(tr.translate('docWalletPlaceholder')),
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        items: const <BottomNavigationBarItem>[
+       bottomNavigationBar: BottomNavigationBar(
+        items: <BottomNavigationBarItem>[
           BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
+            icon: const Icon(Icons.home),
+            label: tr.translate('bottomNavHome'),
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.description),
-            label: 'Docs',
+            icon: const Icon(Icons.description),
+            label: tr.translate('bottomNavDocs'),
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.policy),
-            label: 'Schemes',
+            icon: const Icon(Icons.policy),
+            label: tr.translate('bottomNavSchemes'),
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
+            icon: const Icon(Icons.person),
+            label: tr.translate('bottomNavProfile'),
           ),
         ],
-        currentIndex: 1, // Set to 'Docs'
+        currentIndex: 1,
         selectedItemColor: AppColors.primaryBlue,
         unselectedItemColor: AppColors.textSecondary,
         onTap: (index) {
-          if (index == 0) {
-            Navigator.pushNamed(context, '/dashboard');
+          if (!context.mounted) return;
+          switch (index) {
+            case 0:
+              Navigator.pushNamedAndRemoveUntil(context, '/dashboard', (route) => false);
+              break;
+            case 1:
+              // Already on this screen
+              break;
+            case 2:
+              Navigator.pushNamed(context, '/scheme_status');
+              break;
+            case 3:
+              Navigator.pushNamed(context, '/profile');
+              break;
           }
-        },
-      ),
-    );
-  }
-
-  Widget _buildSummaryCard() {
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: const Padding(
-        padding: EdgeInsets.all(16.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            Row(
-              children: [
-                Text("Verified Documents: ", style: TextStyle(fontWeight: FontWeight.bold)),
-                Text("3", style: TextStyle(color: AppColors.successGreen, fontWeight: FontWeight.bold)),
-              ],
-            ),
-            Row(
-              children: [
-                Text("Pending: ", style: TextStyle(fontWeight: FontWeight.bold)),
-                Text("2", style: TextStyle(color: AppColors.warningYellow, fontWeight: FontWeight.bold)),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAddDocumentButton(BuildContext context) {
-    return OutlinedButton.icon(
-      icon: const Icon(Icons.add),
-      label: const Text("Add Document"),
-      style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.primaryBlue, side: const BorderSide(color: AppColors.primaryBlue),
-        minimumSize: const Size(double.infinity, 50),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-      onPressed: () {
-        Navigator.pushNamed(context, '/add_document');
-      },
-    );
-  }
-
-  Widget _buildDocumentCard(BuildContext context, Document doc) {
-    IconData icon;
-    Color statusColor;
-    String statusText;
-
-    switch (doc.type) {
-      case 'Aadhaar Card':
-        icon = Icons.credit_card;
-        break;
-      case 'PAN Card':
-        icon = Icons.article;
-        break;
-      default:
-        icon = Icons.folder;
-    }
-
-    switch (doc.status) {
-      case 'verified':
-        statusColor = AppColors.successGreen;
-        statusText = 'Verified ✓';
-        break;
-      case 'pending':
-        statusColor = AppColors.warningYellow;
-        statusText = 'Pending';
-        break;
-      default:
-        statusColor = Colors.grey;
-        statusText = 'Not Uploaded';
-    }
-
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 8),
-      child: ListTile(
-        leading: Icon(icon, color: AppColors.primaryBlue),
-        title: Text(doc.type),
-        trailing: Wrap(
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              decoration: BoxDecoration(
-                color: statusColor.withOpacity(0.2),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                statusText,
-                style: TextStyle(color: statusColor, fontWeight: FontWeight.bold),
-              ),
-            ),
-            const Icon(Icons.chevron_right),
-          ],
-        ),
-        onTap: () {
-           if (doc.status != 'not_uploaded') {
-            Navigator.pushNamed(context, '/document_result');
-           }
         },
       ),
     );

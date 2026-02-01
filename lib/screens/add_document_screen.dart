@@ -1,5 +1,7 @@
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:myapp/services/translation_service.dart';
 import 'package:myapp/utils/colors.dart';
 
 class AddDocumentScreen extends StatefulWidget {
@@ -14,9 +16,20 @@ class _AddDocumentScreenState extends State<AddDocumentScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final tr = Provider.of<TranslationService>(context);
+
+    final List<Map<String, String>> documentTypes = [
+      {'key': 'aadhaar', 'label': tr.translate('aadhaar')},
+      {'key': 'pan', 'label': tr.translate('pan')},
+      {'key': 'address_proof', 'label': tr.translate('address_proof')},
+      {'key': 'driving_license', 'label': tr.translate('driving_license')},
+      {'key': 'bank_passbook', 'label': tr.translate('bank_passbook')},
+      {'key': 'ration_card', 'label': tr.translate('ration_card')},
+    ];
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Add Document"),
+        title: Text(tr.translate('addDocumentTitle')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -27,32 +40,71 @@ class _AddDocumentScreenState extends State<AddDocumentScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              "Select Document Type",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              tr.translate('addDocumentSubtitle'),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
-            ..._buildDocumentTypeList(),
+            const SizedBox(height: 8),
+
+            ...documentTypes.map((doc) {
+              final isSelected = _selectedDocumentType == doc['key'];
+              return ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(
+                  isSelected
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_unchecked,
+                  color: isSelected
+                      ? AppColors.primaryBlue
+                      : AppColors.textSecondary,
+                ),
+                title: Text(
+                  doc['label']!,
+                  style: TextStyle(
+                    fontWeight:
+                        isSelected ? FontWeight.bold : FontWeight.normal,
+                  ),
+                ),
+                onTap: () {
+                  setState(() {
+                    _selectedDocumentType = doc['key'];
+                  });
+                },
+              );
+            }),
+
             const SizedBox(height: 30),
-            const Text(
-              "How would you like to add?",
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              tr.translate('uploadButton'),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
             _buildUploadOptionCard(
               context,
               icon: Icons.phone_android,
-              title: "Upload from Phone",
-              subtitle: "Take photo or select from gallery",
+              title: tr.translate('uploadButton'),
+              subtitle: tr.translate('capture'),
               onTap: () {
-                Navigator.pushNamed(context, '/document_capture');
+                if (_selectedDocumentType == null) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                        content: Text(tr.translate('select_type_first'))),
+                  );
+                  return;
+                }
+                Navigator.pushNamed(
+                  context,
+                  '/document_capture',
+                  arguments: _selectedDocumentType,
+                );
               },
             ),
             const SizedBox(height: 16),
             _buildUploadOptionCard(
               context,
               icon: Icons.lock,
-              title: "Connect DigiLocker",
-              subtitle: "Fetch verified documents directly",
+              title: tr.translate('digilockerButton'),
+              subtitle: tr.translate('fetch_verified'),
               onTap: () {
                 Navigator.pushNamed(context, '/digilocker');
               },
@@ -63,31 +115,13 @@ class _AddDocumentScreenState extends State<AddDocumentScreen> {
     );
   }
 
-  List<Widget> _buildDocumentTypeList() {
-    final List<String> documentTypes = [
-      'Aadhaar Card',
-      'PAN Card',
-      'Address Proof',
-      'Driving License',
-      'Bank Passbook',
-      'Vehicle RC',
-    ];
-
-    return documentTypes
-        .map((type) => RadioListTile<String>(
-              title: Text(type),
-              value: type,
-              groupValue: _selectedDocumentType,
-              onChanged: (value) {
-                setState(() {
-                  _selectedDocumentType = value;
-                });
-              },
-            ))
-        .toList();
-  }
-
-  Widget _buildUploadOptionCard(BuildContext context, {required IconData icon, required String title, required String subtitle, required VoidCallback onTap}) {
+  Widget _buildUploadOptionCard(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) {
     return Card(
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -104,9 +138,18 @@ class _AddDocumentScreenState extends State<AddDocumentScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text(subtitle, style: const TextStyle(color: AppColors.textSecondary)),
+                    Text(
+                      subtitle,
+                      style: const TextStyle(color: AppColors.textSecondary),
+                    ),
                   ],
                 ),
               ),

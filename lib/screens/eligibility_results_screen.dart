@@ -1,69 +1,27 @@
 
 import 'package:flutter/material.dart';
 import 'package:myapp/models/scheme.dart';
+import 'package:myapp/services/translation_service.dart';
 import 'package:myapp/utils/colors.dart';
+import 'package:provider/provider.dart';
 
 class EligibilityResultsScreen extends StatelessWidget {
   const EligibilityResultsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final List<Scheme> eligibleSchemes = [
-      Scheme(
-        id: '1',
-        name: 'Ayushman Bharat',
-        ministry: 'Ministry of Health & Family Welfare',
-        description: 'Free health insurance up to ₹5 Lakh',
-        benefits: [],
-        eligibility: [],
-        isEligible: true,
-        iconColor: 'orange',
-      ),
-      Scheme(
-        id: '2',
-        name: 'PM Suraksha Bima Yojana',
-        ministry: '',
-        description: 'Accident insurance at ₹20/year',
-        benefits: [],
-        eligibility: [],
-        isEligible: true,
-        iconColor: 'blue',
-      ),
-      Scheme(
-        id: '3',
-        name: 'E-Shram Card',
-        ministry: '',
-        description: 'Unorganized worker registration',
-        benefits: [],
-        eligibility: [],
-        isEligible: true,
-        iconColor: 'green',
-      ),
-      Scheme(
-        id: '4',
-        name: 'PM Shram Yogi Mandhan',
-        ministry: '',
-        description: 'Pension scheme for workers',
-        benefits: [],
-        eligibility: [],
-        isEligible: true,
-        iconColor: 'purple',
-      ),
-      Scheme(
-        id: '5',
-        name: 'State Gig Worker Scheme',
-        ministry: '',
-        description: 'Monthly allowance & benefits',
-        benefits: [],
-        eligibility: [],
-        isEligible: true,
-        iconColor: 'teal',
-      ),
-    ];
+    final tr = Provider.of<TranslationService>(context);
+    final results = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>?;
+    final eligibleSchemes = (results?['eligible_schemes'] as List?)
+        ?.map((scheme) => Scheme.fromJson(scheme))
+        .toList() ?? [];
+    final notEligibleSchemes = (results?['not_eligible_schemes'] as List?)
+        ?.map((scheme) => Scheme.fromJson(scheme))
+        .toList() ?? [];
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Your Eligibility"),
+        title: Text(tr.translate('screen.eligibilityResults')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -78,14 +36,14 @@ class EligibilityResultsScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.successGreen.withOpacity(0.1),
+                  color: AppColors.successGreen.withAlpha(25),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
                     Text(
-                      "You are eligible for 5 schemes! 🎉",
-                      style: TextStyle(
+                      "${tr.translate('eligibility.eligibleFor')} ${eligibleSchemes.length} ${tr.translate('eligibility.schemes')}! 🎉",
+                      style: const TextStyle(
                         color: AppColors.successGreen,
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
@@ -97,9 +55,9 @@ class EligibilityResultsScreen extends StatelessWidget {
               const SizedBox(height: 24),
               Row(
                 children: [
-                  const Text(
-                    "Eligible Schemes",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  Text(
+                    tr.translate('eligibility.eligibleSchemes'),
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(width: 8),
                   Container(
@@ -108,9 +66,9 @@ class EligibilityResultsScreen extends StatelessWidget {
                       color: AppColors.successGreen,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Text(
-                      "5",
-                      style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                    child: Text(
+                      eligibleSchemes.length.toString(),
+                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                     ),
                   ),
                 ],
@@ -122,13 +80,13 @@ class EligibilityResultsScreen extends StatelessWidget {
                 itemCount: eligibleSchemes.length,
                 itemBuilder: (context, index) {
                   final scheme = eligibleSchemes[index];
-                  return _buildSchemeCard(context, scheme);
+                  return _buildSchemeCard(context, scheme, tr);
                 },
               ),
               const SizedBox(height: 24),
-              const ExpansionTile(
-                title: Text("Not Eligible (2)"),
-                children: [],
+              ExpansionTile(
+                title: Text("${tr.translate('eligibility.notEligible')} (${notEligibleSchemes.length})"),
+                children: notEligibleSchemes.map((scheme) => _buildSchemeCard(context, scheme, tr, isEligible: false)).toList(),
               ),
             ],
           ),
@@ -137,7 +95,7 @@ class EligibilityResultsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSchemeCard(BuildContext context, Scheme scheme) {
+  Widget _buildSchemeCard(BuildContext context, Scheme scheme, TranslationService tr, {bool isEligible = true}) {
     return Card(
       elevation: 2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -168,20 +126,17 @@ class EligibilityResultsScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 16),
-            OutlinedButton(
-              onPressed: () {},
-              child: const Text("View"),
-            ),
-            const SizedBox(width: 8),
+            if (isEligible)
             ElevatedButton(
               onPressed: () {
+                if (!context.mounted) return;
                 Navigator.pushNamed(context, '/scheme_details', arguments: scheme);
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primaryBlue,
                 foregroundColor: Colors.white,
               ),
-              child: const Text("Apply"),
+              child: Text(tr.translate('button.apply')),
             ),
           ],
         ),
@@ -189,7 +144,7 @@ class EligibilityResultsScreen extends StatelessWidget {
     );
   }
 
-  Color _getColor(String color) {
+  Color _getColor(String? color) {
     switch (color) {
       case 'orange':
         return Colors.orange;

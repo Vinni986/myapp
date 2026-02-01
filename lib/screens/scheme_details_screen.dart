@@ -1,7 +1,8 @@
-
 import 'package:flutter/material.dart';
 import 'package:myapp/models/scheme.dart';
+import 'package:myapp/services/translation_service.dart';
 import 'package:myapp/utils/colors.dart';
+import 'package:provider/provider.dart';
 
 class SchemeDetailsScreen extends StatelessWidget {
   const SchemeDetailsScreen({super.key});
@@ -9,6 +10,7 @@ class SchemeDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = ModalRoute.of(context)!.settings.arguments as Scheme;
+    final tr = Provider.of<TranslationService>(context, listen: false);
 
     return Scaffold(
       appBar: AppBar(
@@ -31,24 +33,24 @@ class SchemeDetailsScreen extends StatelessWidget {
           children: [
             _buildHeaderCard(scheme),
             const SizedBox(height: 24),
-            _buildSectionTitle("Benefits"),
+            _buildSectionTitle(tr.translate('schemeDetails.benefits')),
             const SizedBox(height: 16),
-            _buildBenefitItem("₹5 Lakh health coverage per year"),
-            _buildBenefitItem("Cashless treatment at hospitals"),
-            _buildBenefitItem("No age limit for enrollment"),
-            _buildBenefitItem("Family coverage included"),
+            _buildBenefitItem(tr.translate('schemeDetails.benefit1')),
+            _buildBenefitItem(tr.translate('schemeDetails.benefit2')),
+            _buildBenefitItem(tr.translate('schemeDetails.benefit3')),
+            _buildBenefitItem(tr.translate('schemeDetails.benefit4')),
             const SizedBox(height: 24),
-            _buildSectionTitle("Your Eligibility"),
+            _buildSectionTitle(tr.translate('schemeDetails.yourEligibility')),
             const SizedBox(height: 16),
-            _buildEligibilityChip("Income eligible"),
-            _buildEligibilityChip("Age eligible"),
-            _buildEligibilityChip("Documents ready"),
+            _buildEligibilityChip(tr.translate('schemeDetails.eligibility1')),
+            _buildEligibilityChip(tr.translate('schemeDetails.eligibility2')),
+            _buildEligibilityChip(tr.translate('schemeDetails.eligibility3')),
             const SizedBox(height: 24),
-            _buildSectionTitle("Required Documents"),
+            _buildSectionTitle(tr.translate('schemeDetails.requiredDocuments')),
             const SizedBox(height: 16),
-            _buildDocumentItem("Aadhaar Card", true),
-            _buildDocumentItem("Address Proof", true),
-            _buildDocumentItem("Income Certificate (auto-generated)", false),
+            _buildDocumentItem(tr.translate('schemeDetails.document1'), true, tr),
+            _buildDocumentItem(tr.translate('schemeDetails.document2'), true, tr),
+            _buildDocumentItem(tr.translate('schemeDetails.document3'), false, tr),
           ],
         ),
       ),
@@ -56,6 +58,7 @@ class SchemeDetailsScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16.0),
         child: ElevatedButton(
           onPressed: () {
+            if (!context.mounted) return;
             Navigator.pushNamed(context, '/application_form');
           },
           style: ElevatedButton.styleFrom(
@@ -64,7 +67,7 @@ class SchemeDetailsScreen extends StatelessWidget {
             minimumSize: const Size(double.infinity, 50),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
-          child: const Text("Apply Now"),
+          child: Text(tr.translate('schemeDetails.applyNow')),
         ),
       ),
     );
@@ -94,7 +97,7 @@ class SchemeDetailsScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    scheme.ministry,
+                    scheme.schemeLevel ?? '',
                     style: const TextStyle(color: AppColors.textSecondary, fontSize: 16),
                   ),
                 ],
@@ -129,28 +132,28 @@ class SchemeDetailsScreen extends StatelessWidget {
     return Chip(
       label: Text(label),
       avatar: const Icon(Icons.check_circle, color: AppColors.successGreen),
-      backgroundColor: AppColors.successGreen.withOpacity(0.1),
+      backgroundColor: AppColors.successGreen.withAlpha(25),
     );
   }
 
-  Widget _buildDocumentItem(String name, bool verified) {
+  Widget _buildDocumentItem(String name, bool verified, TranslationService tr) {
     return Row(
       children: [
         Text(name, style: const TextStyle(fontSize: 16)),
         if (verified)
-          const Row(
+          Row(
             children: [
-              SizedBox(width: 8),
-              Icon(Icons.check, color: AppColors.successGreen, size: 16),
-              Text("(verified)",
-                  style: TextStyle(color: AppColors.successGreen)),
+              const SizedBox(width: 8),
+              const Icon(Icons.check, color: AppColors.successGreen, size: 16),
+              Text(tr.translate('verified'),
+                  style: const TextStyle(color: AppColors.successGreen)),
             ],
           )
       ],
     );
   }
 
-  Color _getColor(String color) {
+  Color _getColor(String? color) {
     switch (color) {
       case 'orange':
         return Colors.orange;

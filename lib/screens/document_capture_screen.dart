@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
+import 'package:myapp/services/translation_service.dart';
 import 'package:myapp/utils/colors.dart';
+import 'package:provider/provider.dart';
 
 class DocumentCaptureScreen extends StatefulWidget {
   const DocumentCaptureScreen({super.key});
@@ -30,22 +32,24 @@ class _DocumentCaptureScreenState extends State<DocumentCaptureScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final tr = Provider.of<TranslationService>(context);
+
     return Scaffold(
       backgroundColor: Colors.black,
       body: SafeArea(
         child: Column(
           children: [
-            const Padding(
-              padding: EdgeInsets.all(16.0),
+            Padding(
+              padding: const EdgeInsets.all(16.0),
               child: Text(
-                "Position document within frame",
-                style: TextStyle(color: Colors.white, fontSize: 16),
+                tr.translate('positionInFrame'),
+                style: const TextStyle(color: Colors.white, fontSize: 16),
               ),
             ),
             Expanded(
-              child: _hasCaptured ? _buildPreview() : _buildCameraView(),
+              child: _hasCaptured ? _buildPreview(tr) : _buildCameraView(),
             ),
-            _buildControls(),
+            _buildControls(tr),
           ],
         ),
       ),
@@ -67,19 +71,19 @@ class _DocumentCaptureScreenState extends State<DocumentCaptureScreen> {
     );
   }
 
-  Widget _buildPreview() {
+  Widget _buildPreview(TranslationService tr) {
     return Padding(
       padding: const EdgeInsets.all(24.0),
       child: Container(
         color: Colors.grey[800],
-        child: const Center(
-          child: Text("Captured Image Placeholder", style: TextStyle(color: Colors.white)),
+        child: Center(
+          child: Text(tr.translate('capturedImagePlaceholder'), style: const TextStyle(color: Colors.white)),
         ),
       ),
     );
   }
 
-  Widget _buildControls() {
+  Widget _buildControls(TranslationService tr) {
     if (_hasCaptured) {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),
@@ -89,12 +93,12 @@ class _DocumentCaptureScreenState extends State<DocumentCaptureScreen> {
             ElevatedButton(
               onPressed: _retake,
               style: ElevatedButton.styleFrom(backgroundColor: Colors.white, foregroundColor: Colors.black),
-              child: const Text("Retake"),
+              child: Text(tr.translate('retake')),
             ),
             ElevatedButton(
               onPressed: _usePhoto,
               style: ElevatedButton.styleFrom(backgroundColor: AppColors.primaryBlue, foregroundColor: Colors.white),
-              child: const Text("Use Photo"),
+              child: Text(tr.translate('usePhoto')),
             ),
           ],
         ),
@@ -124,4 +128,3 @@ class _DocumentCaptureScreenState extends State<DocumentCaptureScreen> {
     );
   }
 }
-
