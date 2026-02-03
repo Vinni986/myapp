@@ -1,7 +1,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:myapp/services/translation_service.dart';
-import 'package:myapp/utils/colors.dart';
 import 'package:provider/provider.dart';
 
 class FinancialServicesScreen extends StatelessWidget {
@@ -9,143 +8,252 @@ class FinancialServicesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tr = Provider.of<TranslationService>(context);
+    final tr = Provider.of<TranslationService>(context, listen: false);
+
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        title: Text(tr.translate('financialSupportTitle')),
+        backgroundColor: const Color(0xFF1E40AF), // Blue
+        elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        title: Text(
+          tr.translate('financialSupport_title'),
+          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
             Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: AppColors.primaryBlue.withAlpha(25),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Row(
+              color: const Color(0xFF1E40AF), // Blue
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.lightbulb_outline, color: AppColors.primaryBlue),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      tr.translate('preApprovedOptions'),
-                      style: const TextStyle(color: AppColors.primaryBlue, fontWeight: FontWeight.bold),
-                    ),
+                  Text(
+                    tr.translate('financialSupport_preApproved_title'),
+                    style: const TextStyle(
+                        color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    tr.translate('financialSupport_preApproved_subtitle'),
+                    style: TextStyle(color: Colors.white.withOpacity(0.8)),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 24),
-            _buildServiceCard(
-              context,
-              icon: Icons.currency_rupee,
-              iconColor: Colors.orange,
-              title: tr.translate('emergencyLoanTitle'),
-              subtitle1: tr.translate('emergencyLoanSubtitle1'),
-              subtitle2: tr.translate('emergencyLoanSubtitle2'),
-              buttonLabel: tr.translate('applyButton'),
-              onButtonPressed: () {},
+            Transform.translate(
+              offset: const Offset(0, -20),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  children: [
+                    _buildEmergencyLoanCard(context, tr),
+                    const SizedBox(height: 16),
+                    _buildInsuranceCard(context, tr),
+                    const SizedBox(height: 16),
+                    _buildPensionCard(context, tr),
+                  ],
+                ),
+              ),
             ),
-            _buildServiceCard(
-              context,
-              icon: Icons.shield,
-              iconColor: Colors.blue,
-              title: tr.translate('accidentInsuranceTitle'),
-              subtitle1: tr.translate('accidentInsuranceSubtitle1'),
-              subtitle2: tr.translate('accidentInsuranceSubtitle2'),
-              buttonLabel: tr.translate('viewPlansButton'),
-              isOutlinedButton: true,
-              onButtonPressed: () {},
-            ),
-            _buildServiceCard(
-              context,
-              icon: Icons.favorite,
-              iconColor: Colors.red,
-              title: tr.translate('healthInsuranceTitle'),
-              subtitle1: tr.translate('healthInsuranceSubtitle1'),
-              subtitle2: tr.translate('healthInsuranceSubtitle2'),
-              buttonLabel: tr.translate('viewPlansButton'),
-              isOutlinedButton: true,
-              onButtonPressed: () {},
-            ),
-            _buildServiceCard(
-              context,
-              icon: Icons.account_balance,
-              iconColor: Colors.green,
-              title: tr.translate('pensionTitle'),
-              subtitle1: tr.translate('pensionSubtitle1'),
-              subtitle2: tr.translate('pensionSubtitle2'),
-              buttonLabel: tr.translate('enrollButton'),
-              onButtonPressed: () {},
-            ),
-            const SizedBox(height: 32),
-            Text(tr.translate('poweredBy'), style: const TextStyle(color: AppColors.textSecondary)),
-            const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(tr.translate('partnerA')),
-                const SizedBox(width: 16),
-                Text(tr.translate('partnerB')),
-                const SizedBox(width: 16),
-                Text(tr.translate('partnerC')),
-              ],
-            )
           ],
         ),
       ),
     );
   }
 
-  Widget _buildServiceCard(BuildContext context, {required IconData icon, required Color iconColor, required String title, required String subtitle1, required String subtitle2, required String buttonLabel, bool isOutlinedButton = false, required VoidCallback onButtonPressed,}) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 16),
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Row(
-          children: [
-            CircleAvatar(
-              backgroundColor: iconColor.withAlpha(25),
-              radius: 24,
-              child: Icon(icon, color: iconColor),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                  const SizedBox(height: 4),
-                  Text(subtitle1, style: const TextStyle(fontWeight: FontWeight.w500)),
-                  const SizedBox(height: 4),
-                  Text(subtitle2, style: const TextStyle(color: AppColors.textSecondary)),
-                ],
-              ),
-            ),
-            const SizedBox(width: 16),
-            isOutlinedButton
-                ? OutlinedButton(
-                    onPressed: onButtonPressed,
-                    child: Text(buttonLabel),
-                  )
-                : ElevatedButton(
-                    onPressed: onButtonPressed,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primaryBlue,
-                      foregroundColor: Colors.white,
-                    ),
-                    child: Text(buttonLabel),
-                  ),
-          ],
+  Widget _buildBenefitRow(String text) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text('  •  ', style: TextStyle(color: Colors.white70, fontSize: 14)),
+        Expanded(
+          child: Text(
+            text,
+            style: const TextStyle(color: Colors.white70, fontSize: 14),
+          ),
         ),
+      ],
+    );
+  }
+  Widget _buildBenefitRowLight(String text, Color color) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('  •  ', style: TextStyle(color: color, fontSize: 14)),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(color: color, fontSize: 14),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildEmergencyLoanCard(BuildContext context, TranslationService tr) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: const Color(0xFF3B82F6), // Lighter Blue
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10)],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Row(
+            children: [
+              Icon(Icons.currency_rupee, color: Colors.white, size: 28),
+              SizedBox(width: 8),
+              Text(
+                'Emergency Loan',
+                style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Padding(
+            padding: const EdgeInsets.only(left: 36.0),
+            child: Text(
+              tr.translate('financialSupport_emergencyLoan_amount'),
+              style: TextStyle(color: Colors.white.withOpacity(0.9)),
+            ),
+          ),
+          const SizedBox(height: 16),
+          _buildBenefitRow(tr.translate('financialSupport_emergencyLoan_benefit1')),
+          const SizedBox(height: 8),
+          _buildBenefitRow(tr.translate('financialSupport_emergencyLoan_benefit2')),
+          const SizedBox(height: 8),
+          _buildBenefitRow(tr.translate('financialSupport_emergencyLoan_benefit3')),
+          const SizedBox(height: 20),
+          Center(
+            child: ElevatedButton(
+              onPressed: () {},
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: const Color(0xFF3B82F6),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 12),
+              ),
+              child: Text(tr.translate('financialSupport_emergencyLoan_button')),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInsuranceCard(BuildContext context, TranslationService tr) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.grey.shade200),
+        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10)],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+           Row(
+            children: [
+              Icon(Icons.shield_outlined, color: Color(0xFF16A34A), size: 28),
+              SizedBox(width: 8),
+              Text(
+                tr.translate('financialSupport_accidentInsurance_title'),
+                style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Padding(
+            padding: const EdgeInsets.only(left: 36.0),
+            child: Text(
+              tr.translate('financialSupport_accidentInsurance_price'),
+              style: TextStyle(color: Colors.grey.shade600),
+            ),
+          ),
+          const SizedBox(height: 16),
+          _buildBenefitRowLight(tr.translate('financialSupport_accidentInsurance_benefit1'), Colors.grey.shade700),
+          const SizedBox(height: 8),
+          _buildBenefitRowLight(tr.translate('financialSupport_accidentInsurance_benefit2'), Colors.grey.shade700),
+          const SizedBox(height: 8),
+          _buildBenefitRowLight(tr.translate('financialSupport_accidentInsurance_benefit3'), Colors.grey.shade700),
+          const SizedBox(height: 20),
+          Center(
+            child: ElevatedButton(
+              onPressed: () {},
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFF16A34A), // Green
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 12),
+              ),
+              child: Text(tr.translate('financialSupport_accidentInsurance_button')),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPensionCard(BuildContext context, TranslationService tr) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.grey.shade200),
+        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10)],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+           Row(
+            children: [
+              Icon(Icons.account_balance_wallet_outlined, color: Color(0xFFD97706), size: 28),
+              SizedBox(width: 8),
+              Text(
+                tr.translate('financialSupport_npsLite_title'),
+                style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Padding(
+            padding: const EdgeInsets.only(left: 36.0),
+            child: Text(
+              tr.translate('financialSupport_npsLite_subtitle'),
+              style: TextStyle(color: Colors.grey.shade600),
+            ),
+          ),
+          const SizedBox(height: 16),
+          _buildBenefitRowLight(tr.translate('financialSupport_npsLite_benefit1'), Colors.grey.shade700),
+          const SizedBox(height: 8),
+          _buildBenefitRowLight(tr.translate('financialSupport_npsLite_benefit2'), Colors.grey.shade700),
+          const SizedBox(height: 8),
+          _buildBenefitRowLight(tr.translate('financialSupport_npsLite_benefit3'), Colors.grey.shade700),
+          const SizedBox(height: 20),
+          Center(
+            child: ElevatedButton(
+              onPressed: () {},
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFD97706), // Orange
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 12),
+              ),
+              child: Text(tr.translate('financialSupport_npsLite_button')),
+            ),
+          ),
+        ],
       ),
     );
   }

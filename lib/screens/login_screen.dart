@@ -80,7 +80,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 20),
                           Text(
-                            tr.translate('login_title'),
+                            tr.translate('loginTitle'),
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 24,
@@ -89,7 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            tr.translate('login_subtitle'),
+                            tr.translate('loginSubtitle'),
                             style: TextStyle(
                               color: Colors.white.withOpacity(0.8),
                               fontSize: 16,
@@ -119,7 +119,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   style: const TextStyle(color: Colors.white),
                                   decoration: InputDecoration(
                                     counterText: "",
-                                    hintText: tr.translate('enter_mobile_number'),
+                                    hintText: tr.translate('mobileNumber'),
                                     hintStyle: TextStyle(color: Colors.white.withOpacity(0.6)),
                                     filled: true,
                                     fillColor: Colors.white.withOpacity(0.2),
@@ -144,7 +144,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           SizedBox(
                             width: double.infinity,
                             child: GradientButton(
-                              text: tr.translate('send_otp_button'),
+                              text: tr.translate('sendOTP'),
                               onPressed: () {
                                 Navigator.push(
                                   context,
