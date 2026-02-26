@@ -1,3 +1,4 @@
+// lib/models/user_profile.dart
 class UserProfile {
   String? fullName;
   int? age;
@@ -12,6 +13,14 @@ class UserProfile {
   String? disabilityStatus;
   String? maritalStatus;
 
+  // DigiLocker fields
+  String? digilockerId;
+  String? dob;
+  String? email;
+  String? jwt;
+  int? strapiUserId;
+  bool isDigiLockerLinked;
+
   UserProfile({
     this.fullName,
     this.age,
@@ -25,7 +34,25 @@ class UserProfile {
     this.socialCategory,
     this.disabilityStatus,
     this.maritalStatus,
+    this.digilockerId,
+    this.dob,
+    this.email,
+    this.jwt,
+    this.strapiUserId,
+    this.isDigiLockerLinked = false,
   });
+
+  // Check if profile has enough data for eligibility
+  bool get isEligibilityReady =>
+      age != null &&
+      age! > 0 &&
+      gender != null &&
+      gender!.isNotEmpty &&
+      income != null &&
+      state != null &&
+      state!.isNotEmpty &&
+      occupation != null &&
+      occupation!.isNotEmpty;
 
   Map<String, dynamic> toJson() {
     return {
@@ -35,10 +62,16 @@ class UserProfile {
       'income': income,
       'state': state,
       'occupation': occupation,
+      'platform': platform,
+      'city': city,
       'annualIncome': annualIncome,
       'socialCategory': socialCategory,
       'disabilityStatus': disabilityStatus,
       'maritalStatus': maritalStatus,
+      'digilockerId': digilockerId,
+      'dob': dob,
+      'email': email,
+      'isDigiLockerLinked': isDigiLockerLinked,
     };
   }
 }

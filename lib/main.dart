@@ -25,13 +25,13 @@ import 'package:myapp/screens/profile_screen.dart';
 import 'package:myapp/screens/scheme_details_screen.dart';
 import 'package:myapp/screens/scheme_status_screen.dart';
 import 'package:myapp/screens/welcome_screen.dart';
+import 'package:myapp/services/deep_link_service.dart';
 import 'package:myapp/services/translation_service.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // ✅ Initialize TranslationService BEFORE runApp
   final translationService = TranslationService();
   await translationService.initialize();
 
@@ -39,7 +39,6 @@ void main() async {
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ProfileProvider()),
-        // ✅ Use .value since it's already created
         ChangeNotifierProvider.value(value: translationService),
       ],
       child: const MyApp(),
@@ -47,15 +46,77 @@ void main() async {
   );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  final _navigatorKey = GlobalKey<NavigatorState>();
+
+  @override
+  void initState() {
+    super.initState();
+    _initDeepLinks();
+  }
+
+  void _initDeepLinks() {
+    DeepLinkService.init(
+      onLoginSuccess: (params) {
+        debugPrint('DigiLocker LOGIN SUCCESS!');
+
+        final context = _navigatorKey.currentContext;
+        if (context != null) {
+          final profileProvider =
+              Provider.of<ProfileProvider>(context, listen: false);
+          profileProvider.updateFromDigiLocker(params);
+        }
+
+        _navigatorKey.currentState?.pushNamedAndRemoveUntil(
+          '/dashboard',
+          (route) => false,
+        );
+
+        final ctx = _navigatorKey.currentContext;
+        if (ctx != null) {
+          ScaffoldMessenger.of(ctx).showSnackBar(
+            SnackBar(
+              content: Text(
+                'Welcome ${params['name'] != null ? Uri.decodeComponent(params['name']!) : ''}!',
+              ),
+              backgroundColor: Colors.green,
+            ),
+          );
+        }
+      },
+      onLoginError: (error, message) {
+        debugPrint('DigiLocker LOGIN ERROR: $error - $message');
+
+        final ctx = _navigatorKey.currentContext;
+        if (ctx != null) {
+          ScaffoldMessenger.of(ctx).showSnackBar(
+            SnackBar(
+              content: Text('Login failed: $message'),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    DeepLinkService.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Consumer<TranslationService>(
       builder: (context, translationService, child) {
-        // ✅ No need for loading check anymore since we await in main()
-        // But keeping it doesn't hurt
         if (!translationService.isInitialized) {
           return const MaterialApp(
             home: Scaffold(body: Center(child: CircularProgressIndicator())),
@@ -64,6 +125,7 @@ class MyApp extends StatelessWidget {
 
         return MaterialApp(
           title: translationService.translate('appName'),
+          navigatorKey: _navigatorKey,
           theme: ThemeData(
             primarySwatch: Colors.blue,
             visualDensity: VisualDensity.adaptivePlatformDensity,

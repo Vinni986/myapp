@@ -52,7 +52,8 @@ const Map<String, String> en = {
   'gallery': 'Gallery',
   'digilocker': 'DigiLocker',
   'digilockerTitle': 'Connect DigiLocker',
-  'digilockerSubtitle': 'Enter your Aadhar number to connect with DigiLocker and fetch documents automatically.',
+  'digilockerSubtitle':
+      'Enter your Aadhar number to connect with DigiLocker and fetch documents automatically.',
   'aadharNumber': 'Aadhar Number',
   'getOTP': 'Get OTP',
   'docWalletTitle': 'My Documents',
@@ -65,7 +66,8 @@ const Map<String, String> en = {
   'retake': 'Retake',
   'confirm': 'Confirm',
   'profileBuilderTitle': 'Build Your Profile',
-  'profileBuilderSubtitle': 'Complete your profile to get personalized recommendations and services',
+  'profileBuilderSubtitle':
+      'Complete your profile to get personalized recommendations and services',
   'step1Personal': 'Personal Info',
   'step2Employment': 'Employment',
   'step3Address': 'Address',
@@ -122,12 +124,14 @@ const Map<String, String> en = {
   'applicationForm.confirmDob': 'Confirm Date of Birth',
   'applicationForm.confirmAndProceed': 'Confirm and Proceed to E-Sign',
   'eSign.title': 'E-Sign with Aadhar',
-  'eSign.subtitle': 'Enter the OTP sent to your Aadhar registered mobile number to sign the application.',
+  'eSign.subtitle':
+      'Enter the OTP sent to your Aadhar registered mobile number to sign the application.',
   'eSign.enterAadhar': 'Enter Aadhar Number',
   'eSign.enterOtp': 'Enter OTP',
   'eSign.submit': 'Submit Application',
   'enrollment.successTitle': 'Enrollment Successful!',
-  'enrollment.successSubtitle': 'You have successfully applied for the scheme. You can track the status from the "My Schemes" section.',
+  'enrollment.successSubtitle':
+      'You have successfully applied for the scheme. You can track the status from the "My Schemes" section.',
   'enrollment.applicationId': 'Application ID',
   'copied': 'Copied to clipboard!',
   'enrollment.whatsNext': 'What\'s Next?',
@@ -175,13 +179,17 @@ const Map<String, String> en = {
   'save': 'Save',
   'consentDashboardTitle': 'Consent Dashboard',
   'digilockerAccess': 'DigiLocker Access',
-  'digilockerAccessDescription': 'Allow access to your DigiLocker account to fetch and verify documents automatically.',
+  'digilockerAccessDescription':
+      'Allow access to your DigiLocker account to fetch and verify documents automatically.',
   'platformEarningsData': 'Platform Earnings Data',
-  'platformEarningsDataDescription': 'Share your earnings data from platforms like Zomato, Swiggy, etc., to get access to loans and other financial products.',
+  'platformEarningsDataDescription':
+      'Share your earnings data from platforms like Zomato, Swiggy, etc., to get access to loans and other financial products.',
   'schemeEnrollmentSharing': 'Scheme Enrollment Sharing',
-  'schemeEnrollmentSharingDescription': 'Share your scheme enrollment status with financial partners to get better offers.',
+  'schemeEnrollmentSharingDescription':
+      'Share your scheme enrollment status with financial partners to get better offers.',
   'financialPartnersAccess': 'Financial Partners Access',
-  'financialPartnersAccessDescription': 'Allow approved financial partners to access your profile for pre-approved offers.',
+  'financialPartnersAccessDescription':
+      'Allow approved financial partners to access your profile for pre-approved offers.',
   'lastUpdated': 'Last updated on {date}',
   'consentHeader': 'You are in control',
   'revokeAnytime': 'You can revoke consent anytime.',
@@ -221,7 +229,8 @@ const Map<String, String> en = {
   'partnerC': 'Partner C',
   'welcome_title': 'Kamai Kavach',
   'welcome_subtitle': 'Your digital Identity and Welfare Access',
-  'welcome_description': 'Access welfare schemes, verified documents & financial support designed for gig / delivery workers.',
+  'welcome_description':
+      'Access welfare schemes, verified documents & financial support designed for gig / delivery workers.',
   'get_started_button': 'Get Started',
   'enter_mobile_number': 'Enter mobile number',
   'send_otp_button': 'Send OTP',
@@ -241,12 +250,15 @@ const Map<String, String> en = {
   'bottom_nav_schemes_new': 'Schemes',
   'bottom_nav_profile_new': 'Profile',
   'financialSupport_title': 'Financial Support',
-  'financialSupport_preApproved_title': 'Pre-approved options based on your profile',
-  'financialSupport_preApproved_subtitle': 'Access financial services designed for gig workers',
+  'financialSupport_preApproved_title':
+      'Pre-approved options based on your profile',
+  'financialSupport_preApproved_subtitle':
+      'Access financial services designed for gig workers',
   'financialSupport_emergencyLoan_title': 'Emergency Loan',
   'financialSupport_emergencyLoan_amount': '₹3,000 – ₹10,000',
   'financialSupport_emergencyLoan_benefit1': 'Quick approval within 24 hours',
-  'financialSupport_emergencyLoan_benefit2': 'Low interest rates for verified workers',
+  'financialSupport_emergencyLoan_benefit2':
+      'Low interest rates for verified workers',
   'financialSupport_emergencyLoan_benefit3': 'Flexible repayment options',
   'financialSupport_emergencyLoan_button': 'Apply Now',
   'financialSupport_accidentInsurance_title': 'Accident Insurance',
@@ -267,11 +279,16 @@ const Map<String, String> en = {
   'mySchemeApplications_viewDetails': 'View Details',
   'mySchemeApplications_applyForMore': 'Apply for More Schemes',
   'mySchemeApplications_status_pending_title': 'Waiting for verification.',
-  'mySchemeApplications_status_pending_subtitle': 'We will notify you once processed.',
-  'mySchemeApplications_status_approved_title': 'Congratulations! Your application has been approved.',
-  'mySchemeApplications_status_approved_subtitle': 'Benefits will be active within 7 working days.',
-  'mySchemeApplications_status_inReview_title': 'Your application is under review.',
-  'mySchemeApplications_status_inReview_subtitle': 'Estimated time: 2-3 business days',
+  'mySchemeApplications_status_pending_subtitle':
+      'We will notify you once processed.',
+  'mySchemeApplications_status_approved_title':
+      'Congratulations! Your application has been approved.',
+  'mySchemeApplications_status_approved_subtitle':
+      'Benefits will be active within 7 working days.',
+  'mySchemeApplications_status_inReview_title':
+      'Your application is under review.',
+  'mySchemeApplications_status_inReview_subtitle':
+      'Estimated time: 2-3 business days',
   'aadhaar': 'Aadhaar',
   'pan': 'PAN',
   'address_proof': 'Address Proof',
@@ -283,4 +300,25 @@ const Map<String, String> en = {
   'select_type_first': 'Please select a document type first.',
   'digilockerButton': 'Connect with DigiLocker',
   'fetch_verified': 'Fetch verified documents automatically.',
+  'eligibility.prefilledMessage':
+      'We\'ve filled in your details from your profile. Review and tap Check Eligibility!',
+  'validation.invalidAge': 'Please enter a valid age',
+  'male': 'Male',
+  'female': 'Female',
+  'other': 'Other',
+  'checkEligibilityButton': 'Check Eligibility',
+  'completeProfileTitle': 'Complete Profile',
+  'profileStep1of3': 'Step 1/3',
+  'profileAge': 'Age',
+  'profileGender': 'Gender',
+  'profileIncome': 'Annual Income',
+  // Results screen
+  'eligibility.reviewAndApply': 'Review the schemes below and apply directly',
+  'eligibility.viewDetails': 'View Details',
+  'eligibility.recheckEligibility': 'Re-check Eligibility',
+  'eligibility.noSchemes': 'No schemes found',
+  'eligibility.noSchemesSubtitle':
+      'Try updating your profile details and check again.',
+  'eligibility.tryAgain': 'Try Again',
+  'eligibility.matchScore': 'Match Score',
 };

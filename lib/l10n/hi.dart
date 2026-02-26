@@ -31,7 +31,8 @@ const Map<String, String> hi = {
   'service.docWallet': 'डॉक्टर वॉलेट',
   'service.docWallet.subtitle': 'अपने दस्तावेज़ संग्रहीत और प्रबंधित करें',
   'service.eligibilityCheck': 'पात्रता जांच',
-  'service.eligibilityCheck.subtitle': 'उन योजनाओं को खोजें जिनके लिए आप पात्र हैं',
+  'service.eligibilityCheck.subtitle':
+      'उन योजनाओं को खोजें जिनके लिए आप पात्र हैं',
   'service.financialServices': 'वित्तीय सेवाएं',
   'service.financialServices.subtitle': 'ऋण, बीमा, और बहुत कुछ',
   'service.grievance': 'शिकायत',
@@ -52,7 +53,8 @@ const Map<String, String> hi = {
   'gallery': 'गैलरी',
   'digilocker': 'डिजीलॉकर',
   'digilockerTitle': 'डिजीलॉकर कनेक्ट करें',
-  'digilockerSubtitle': 'डिजीलॉकर से कनेक्ट करने और दस्तावेज़ों को स्वचालित रूप से प्राप्त करने के लिए अपना आधार नंबर दर्ज करें।',
+  'digilockerSubtitle':
+      'डिजीलॉकर से कनेक्ट करने और दस्तावेज़ों को स्वचालित रूप से प्राप्त करने के लिए अपना आधार नंबर दर्ज करें।',
   'aadharNumber': 'आधार संख्या',
   'getOTP': 'OTP प्राप्त करें',
   'docWalletTitle': 'मेरे दस्तावेज़',
@@ -61,11 +63,13 @@ const Map<String, String> hi = {
   'docWallet.reUpload': 'पुनः अपलोड करें',
   'docWallet.uploadNow': 'अभी अपलोड करें',
   'captureTitle': 'दस्तावेज़ अपलोड करें',
-  'captureSubtitle': 'सुनिश्चित करें कि दस्तावेज़ स्पष्ट है और सभी पाठ पठनीय है',
+  'captureSubtitle':
+      'सुनिश्चित करें कि दस्तावेज़ स्पष्ट है और सभी पाठ पठनीय है',
   'retake': 'पुनः लें',
   'confirm': 'पुष्टि करें',
   'profileBuilderTitle': 'अपनी प्रोफ़ाइल बनाएं',
-  'profileBuilderSubtitle': 'व्यक्तिगत अनुशंसाएं और सेवाएं प्राप्त करने के लिए अपनी प्रोफ़ाइल पूरी करें',
+  'profileBuilderSubtitle':
+      'व्यक्तिगत अनुशंसाएं और सेवाएं प्राप्त करने के लिए अपनी प्रोफ़ाइल पूरी करें',
   'step1Personal': 'व्यक्तिगत जानकारी',
   'step2Employment': 'रोजगार',
   'step3Address': 'पता',
@@ -84,7 +88,8 @@ const Map<String, String> hi = {
   'state': 'राज्य',
   'finish': 'समाप्त करें',
   'screen.eligibilityCheck': 'पात्रता जांच',
-  'eligibility.title': 'सर्वोत्तम योजनाओं को खोजने के लिए हमें अपने बारे में बताएं',
+  'eligibility.title':
+      'सर्वोत्तम योजनाओं को खोजने के लिए हमें अपने बारे में बताएं',
   'profile.age': 'आयु',
   'profile.gender': 'लिंग',
   'profile.income': 'वार्षिक आय (₹)',
@@ -116,18 +121,21 @@ const Map<String, String> hi = {
   'verified': 'सत्यापित',
   'schemeDetails.applyNow': 'अभी आवेदन करें',
   'applicationForm.title': 'आवेदन पत्र',
-  'applicationForm.subtitle': 'सबमिट करने से पहले कृपया अपने विवरण की पुष्टि करें',
+  'applicationForm.subtitle':
+      'सबमिट करने से पहले कृपया अपने विवरण की पुष्टि करें',
   'applicationForm.confirmAadhar': 'आधार संख्या की पुष्टि करें',
   'applicationForm.confirmName': 'पूरे नाम की पुष्टि करें',
   'applicationForm.confirmDob': 'जन्म तिथि की पुष्टि करें',
   'applicationForm.confirmAndProceed': 'पुष्टि करें और ई-साइन के लिए आगे बढ़ें',
   'eSign.title': 'आधार के साथ ई-साइन करें',
-  'eSign.subtitle': 'आवेदन पर हस्ताक्षर करने के लिए अपने आधार पंजीकृत मोबाइल नंबर पर भेजा गया OTP दर्ज करें।',
+  'eSign.subtitle':
+      'आवेदन पर हस्ताक्षर करने के लिए अपने आधार पंजीकृत मोबाइल नंबर पर भेजा गया OTP दर्ज करें।',
   'eSign.enterAadhar': 'आधार संख्या दर्ज करें',
   'eSign.enterOtp': 'OTP दर्ज करें',
   'eSign.submit': 'आवेदन जमा करें',
   'enrollment.successTitle': 'नामांकन सफल!',
-  'enrollment.successSubtitle': 'आपने योजना के लिए सफलतापूर्वक आवेदन किया है। आप "मेरी योजनाएं" अनुभाग से स्थिति को ट्रैक कर सकते हैं।',
+  'enrollment.successSubtitle':
+      'आपने योजना के लिए सफलतापूर्वक आवेदन किया है। आप "मेरी योजनाएं" अनुभाग से स्थिति को ट्रैक कर सकते हैं।',
   'enrollment.applicationId': 'आवेदन आईडी',
   'copied': 'क्लिपबोर्ड पर कॉपी किया गया!',
   'enrollment.whatsNext': 'आगे क्या है?',
@@ -175,13 +183,17 @@ const Map<String, String> hi = {
   'save': 'सहेजें',
   'consentDashboardTitle': 'सहमति डैशबोर्ड',
   'digilockerAccess': 'डिजीलॉकर एक्सेस',
-  'digilockerAccessDescription': 'दस्तावेजों को स्वचालित रूप से लाने और सत्यापित करने के लिए अपने डिजीलॉकर खाते तक पहुंच की अनुमति दें।',
+  'digilockerAccessDescription':
+      'दस्तावेजों को स्वचालित रूप से लाने और सत्यापित करने के लिए अपने डिजीलॉकर खाते तक पहुंच की अनुमति दें।',
   'platformEarningsData': 'प्लेटफार्म आय डेटा',
-  'platformEarningsDataDescription': 'ऋण और अन्य वित्तीय उत्पादों तक पहुंच प्राप्त करने के लिए ज़ोमैटो, स्विगी आदि जैसे प्लेटफार्मों से अपना आय डेटा साझा करें।',
+  'platformEarningsDataDescription':
+      'ऋण और अन्य वित्तीय उत्पादों तक पहुंच प्राप्त करने के लिए ज़ोमैटो, स्विगी आदि जैसे प्लेटफार्मों से अपना आय डेटा साझा करें।',
   'schemeEnrollmentSharing': 'योजना नामांकन साझा करना',
-  'schemeEnrollmentSharingDescription': 'बेहतर ऑफ़र प्राप्त करने के लिए वित्तीय भागीदारों के साथ अपनी योजना नामांकन स्थिति साझा करें।',
+  'schemeEnrollmentSharingDescription':
+      'बेहतर ऑफ़र प्राप्त करने के लिए वित्तीय भागीदारों के साथ अपनी योजना नामांकन स्थिति साझा करें।',
   'financialPartnersAccess': 'वित्तीय भागीदार पहुंच',
-  'financialPartnersAccessDescription': 'पूर्व-अनुमोदित प्रस्तावों के लिए अनुमोदित वित्तीय भागीदारों को अपनी प्रोफ़ाइल तक पहुंचने की अनुमति दें।',
+  'financialPartnersAccessDescription':
+      'पूर्व-अनुमोदित प्रस्तावों के लिए अनुमोदित वित्तीय भागीदारों को अपनी प्रोफ़ाइल तक पहुंचने की अनुमति दें।',
   'lastUpdated': 'अंतिम अपडेट {date} को',
   'consentHeader': 'आप नियंत्रण में हैं',
   'revokeAnytime': 'आप किसी भी समय सहमति रद्द कर सकते हैं।',
@@ -221,7 +233,8 @@ const Map<String, String> hi = {
   'partnerC': 'पार्टनर सी',
   'welcome_title': 'कमाई कवच',
   'welcome_subtitle': 'आपकी डिजिटल पहचान और कल्याण पहुंच',
-  'welcome_description': 'गिग / डिलीवरी कार्यकर्ताओं के लिए डिज़ाइन की गई कल्याणकारी योजनाओं, सत्यापित दस्तावेजों और वित्तीय सहायता तक पहुंच प्राप्त करें।',
+  'welcome_description':
+      'गिग / डिलीवरी कार्यकर्ताओं के लिए डिज़ाइन की गई कल्याणकारी योजनाओं, सत्यापित दस्तावेजों और वित्तीय सहायता तक पहुंच प्राप्त करें।',
   'get_started_button': 'शुरू करें',
   'enter_mobile_number': 'मोबाइल नंबर दर्ज करें',
   'send_otp_button': 'ओटीपी भेजें',
@@ -241,19 +254,23 @@ const Map<String, String> hi = {
   'bottom_nav_schemes_new': 'योजनाएं',
   'bottom_nav_profile_new': 'प्रोफ़ाइल',
   'financialSupport_title': 'वित्तीय सहायता',
-  'financialSupport_preApproved_title': 'आपकी प्रोफ़ाइल के आधार पर पूर्व-अनुमोदित विकल्प',
-  'financialSupport_preApproved_subtitle': 'गिग श्रमिकों के लिए डिज़ाइन की गई वित्तीय सेवाओं तक पहुँचें',
+  'financialSupport_preApproved_title':
+      'आपकी प्रोफ़ाइल के आधार पर पूर्व-अनुमोदित विकल्प',
+  'financialSupport_preApproved_subtitle':
+      'गिग श्रमिकों के लिए डिज़ाइन की गई वित्तीय सेवाओं तक पहुँचें',
   'financialSupport_emergencyLoan_title': 'आपातकालीन ऋण',
   'financialSupport_emergencyLoan_amount': '₹3,000 – ₹10,000',
   'financialSupport_emergencyLoan_benefit1': '24 घंटे के भीतर त्वरित स्वीकृति',
-  'financialSupport_emergencyLoan_benefit2': 'सत्यापित श्रमिकों के लिए कम ब्याज दरें',
+  'financialSupport_emergencyLoan_benefit2':
+      'सत्यापित श्रमिकों के लिए कम ब्याज दरें',
   'financialSupport_emergencyLoan_benefit3': 'लचीले पुनर्भुगतान विकल्प',
   'financialSupport_emergencyLoan_button': 'अभी आवेदन करें',
   'financialSupport_accidentInsurance_title': 'दुर्घटना बीमा',
   'financialSupport_accidentInsurance_price': '₹200/माह से शुरू',
   'financialSupport_accidentInsurance_benefit1': '₹5 लाख तक का कवरेज',
   'financialSupport_accidentInsurance_benefit2': '24/7 सड़क दुर्घटना कवरेज',
-  'financialSupport_accidentInsurance_benefit3': 'अस्पताल में भर्ती होने के लाभ',
+  'financialSupport_accidentInsurance_benefit3':
+      'अस्पताल में भर्ती होने के लाभ',
   'financialSupport_accidentInsurance_button': 'योजनाएं देखें',
   'financialSupport_npsLite_title': 'एनपीएस लाइट - पेंशन',
   'financialSupport_npsLite_subtitle': 'अपनी सेवानिवृत्ति सुरक्षित करें',
@@ -267,11 +284,15 @@ const Map<String, String> hi = {
   'mySchemeApplications_viewDetails': 'विवरण देखें',
   'mySchemeApplications_applyForMore': 'और योजनाओं के लिए आवेदन करें',
   'mySchemeApplications_status_pending_title': 'सत्यापन की प्रतीक्षा है।',
-  'mySchemeApplications_status_pending_subtitle': 'संसाधित होने पर हम आपको सूचित करेंगे।',
-  'mySchemeApplications_status_approved_title': 'बधाई हो! आपका आवेदन स्वीकृत हो गया है।',
-  'mySchemeApplications_status_approved_subtitle': 'लाभ 7 कार्य दिवसों के भीतर सक्रिय हो जाएंगे।',
+  'mySchemeApplications_status_pending_subtitle':
+      'संसाधित होने पर हम आपको सूचित करेंगे।',
+  'mySchemeApplications_status_approved_title':
+      'बधाई हो! आपका आवेदन स्वीकृत हो गया है।',
+  'mySchemeApplications_status_approved_subtitle':
+      'लाभ 7 कार्य दिवसों के भीतर सक्रिय हो जाएंगे।',
   'mySchemeApplications_status_inReview_title': 'आपका आवेदन समीक्षाधीन है।',
-  'mySchemeApplications_status_inReview_subtitle': 'अनुमानित समय: 2-3 कार्य दिवस',
+  'mySchemeApplications_status_inReview_subtitle':
+      'अनुमानित समय: 2-3 कार्य दिवस',
   'aadhaar': 'आधार',
   'pan': 'पैन',
   'address_proof': 'पते का सबूत',
@@ -283,4 +304,11 @@ const Map<String, String> hi = {
   'select_type_first': 'कृपया पहले एक दस्तावेज़ प्रकार चुनें।',
   'digilockerButton': 'डिजीलॉकर से कनेक्ट करें',
   'fetch_verified': 'सत्यापित दस्तावेज़ों को स्वचालित रूप से प्राप्त करें।',
+  'eligibility.prefilledMessage':
+      'हमने आपकी प्रोफ़ाइल से विवरण भर दिए हैं। समीक्षा करें और पात्रता जांचें!',
+  'validation.invalidAge': 'कृपया सही उम्र दर्ज करें',
+  'male': 'पुरुष',
+  'female': 'महिला',
+  'other': 'अन्य',
+  'checkEligibilityButton': 'पात्रता जांचें',
 };

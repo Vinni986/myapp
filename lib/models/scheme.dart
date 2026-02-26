@@ -1,3 +1,4 @@
+// lib/models/scheme.dart
 class Scheme {
   final String? schemeId;
   final String name;
@@ -24,15 +25,39 @@ class Scheme {
   factory Scheme.fromJson(Map<String, dynamic> json) {
     return Scheme(
       schemeId: json['scheme_id'],
-      name: json['scheme_name'] ?? '',           // n8n uses scheme_name
+      name: json['scheme_name'] ?? json['name'] ?? '',
       schemeLevel: json['scheme_level'],
       description: json['description'] ?? '',
       benefits: json['benefits'],
       tags: json['tags'],
-      schemeLink: json['application_link'],      // n8n uses application_link
+      schemeLink: json['application_link'] ?? json['schemeLink'],
       score: json['score'],
       iconColor: _getIconColor(json['tags']),
     );
+  }
+
+  // Parse benefits string into list
+  List<String> get benefitsList {
+    if (benefits == null || benefits!.isEmpty) return [];
+    return benefits!.split(',').map((b) => b.trim()).toList();
+  }
+
+  // Parse tags string into list
+  List<String> get tagsList {
+    if (tags == null || tags!.isEmpty) return [];
+    return tags!.split(',').map((t) => t.trim()).toList();
+  }
+
+  // Get scheme level display text
+  String get schemeLevelDisplay {
+    switch (schemeLevel) {
+      case 'central':
+        return '🇮🇳 Central Government';
+      case 'state':
+        return '🏛️ State Government';
+      default:
+        return schemeLevel ?? 'Government';
+    }
   }
 
   static String? _getIconColor(String? tags) {
@@ -41,6 +66,7 @@ class Scheme {
     if (tags.contains('insurance')) return 'orange';
     if (tags.contains('pension')) return 'purple';
     if (tags.contains('housing')) return 'teal';
+    if (tags.contains('food')) return 'orange';
     return 'blue';
   }
 }

@@ -1,4 +1,4 @@
-
+// lib/screens/employment_details_screen.dart
 import 'package:flutter/material.dart';
 import 'package:myapp/providers/profile_provider.dart';
 import 'package:myapp/services/translation_service.dart';
@@ -17,9 +17,24 @@ class _EmploymentDetailsScreenState extends State<EmploymentDetailsScreen> {
   String? _selectedPlatform;
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final profile =
+          Provider.of<ProfileProvider>(context, listen: false).profile;
+      if (profile.platform != null) {
+        setState(() => _selectedPlatform = profile.platform);
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final profileProvider = Provider.of<ProfileProvider>(context, listen: false);
+    final profileProvider =
+        Provider.of<ProfileProvider>(context, listen: false);
     final tr = Provider.of<TranslationService>(context);
+
+    final platforms = ['Zomato', 'Swiggy', 'Blinkit', 'Zepto', 'Other'];
 
     return Scaffold(
       appBar: AppBar(
@@ -28,13 +43,14 @@ class _EmploymentDetailsScreenState extends State<EmploymentDetailsScreen> {
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
-        actions: const [
+        actions: [
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.0),
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: Center(
               child: Text(
-                "Step 2/3",
-                style: TextStyle(color: AppColors.textSecondary, fontSize: 16),
+                tr.translate('step2Employment'),
+                style: const TextStyle(
+                    color: AppColors.textSecondary, fontSize: 16),
               ),
             ),
           ),
@@ -53,20 +69,36 @@ class _EmploymentDetailsScreenState extends State<EmploymentDetailsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(tr.translate('profile.platform'), style: const TextStyle(fontSize: 16)),
-                  const SizedBox(height: 8),
+                  Text(tr.translate('profile.platform'),
+                      style: const TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 16),
                   Wrap(
                     spacing: 8.0,
-                    children: ['Zomato', 'Swiggy', 'Blinkit', 'Zepto', 'Other'].map((platform) {
+                    runSpacing: 8.0,
+                    children: platforms.map((platform) {
+                      final isSelected = _selectedPlatform == platform;
                       return ChoiceChip(
                         label: Text(platform),
-                        selected: _selectedPlatform == platform,
+                        selected: isSelected,
+                        selectedColor: AppColors.primaryBlue,
+                        labelStyle: TextStyle(
+                          color: isSelected ? Colors.white : Colors.black,
+                        ),
+                        backgroundColor: Colors.white,
+                        shape: StadiumBorder(
+                          side: BorderSide(
+                            color: isSelected
+                                ? AppColors.primaryBlue
+                                : AppColors.border,
+                          ),
+                        ),
                         onSelected: (selected) {
                           setState(() {
                             _selectedPlatform = platform;
                           });
                           profileProvider.updatePlatform(platform);
-                          profileProvider.updateOccupation('gig');
+                          profileProvider.updateOccupation('Gig Worker');
                         },
                       );
                     }).toList(),
@@ -81,13 +113,21 @@ class _EmploymentDetailsScreenState extends State<EmploymentDetailsScreen> {
         padding: const EdgeInsets.all(16.0),
         child: ElevatedButton(
           onPressed: () {
-            Navigator.pushNamed(context, '/address_info');
+            if (_selectedPlatform != null) {
+              Navigator.pushNamed(context, '/address_info');
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                    content: Text(tr.translate('validation.selectOption'))),
+              );
+            }
           },
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primaryBlue,
             foregroundColor: Colors.white,
             minimumSize: const Size(double.infinity, 50),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
           child: Text(tr.translate('nextAddressInfo')),
         ),
